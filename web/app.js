@@ -61,11 +61,15 @@ function describe(value, id) {
 }
 function fitBoard() {
   if (!game) return;
+  const small = window.innerWidth <= 620;
+  const gap = small ? 2 : 4;
   const available = $('board-shell').clientWidth - 22;
-  const byWidth = Math.floor((available - 4 * (game.cols - 1)) / game.cols);
-  const byHeight = Math.floor((window.innerHeight - 340 - 4 * (game.rows - 1)) / game.rows);
-  const size = Math.max(28, Math.min(46, byWidth, byHeight));
+  const byWidth = Math.floor((available - gap * (game.cols - 1)) / game.cols);
+  const byHeight = small ? Infinity : Math.floor((window.innerHeight - 340 - gap * (game.rows - 1)) / game.rows);
+  const max = window.innerWidth >= 1600 ? 64 : 46;
+  const size = Math.max(small ? 16 : 28, Math.min(max, byWidth, byHeight));
   $('board').style.setProperty('--cell', size + 'px');
+  $('board').style.setProperty('--gap', gap + 'px');
 }
 function render() {
   const board = $('board');

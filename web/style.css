@@ -339,7 +339,7 @@ h2 {
   flex-shrink: 0;
   display:grid;
   grid-template-columns:repeat(var(--cols,9),var(--cell));
-  gap:4px;
+  gap:var(--gap,4px);
   align-self:center;
   margin:auto;
   width:max-content;
@@ -769,3 +769,17 @@ footer, footer>span:first-child { font-size:12px; letter-spacing:0; }
 .stat-line b { color:var(--ink); font-weight:600; font-variant-numeric:tabular-nums; }
 .stats .stats-sub { margin-top:10px; }
 .intro-text .brand { margin-bottom:18px; }
+
+/* Wide screens: use the extra room. */
+@media (min-width: 1600px) {
+  .page {
+    max-width: 1700px;
+  }
+}
+/* Phones: keep the board inside the screen where it fits. */
+@media (max-width: 620px) {
+  .cell {
+    border-radius: 3px;
+    box-shadow: inset 0 1px #ffffff45, 0 1px 0 #94b180;
+  }
+}
