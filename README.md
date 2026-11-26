@@ -1,6 +1,10 @@
 # Meadow Mines
 
-Minesweeper that runs in your browser. The game rules are written in C++17 and compiled to WebAssembly (WASM); the page only draws the board and sends clicks to the engine.
+**Play it here: https://meadow-mines.netlify.app**
+
+![Meadow Mines screenshot](docs/screenshot.png)
+
+A Minesweeper game whose rules are written in C++17 and compiled to WebAssembly. Every board can be solved without guessing, and there is a hint button.
 
 ## Build and run
 
@@ -55,7 +59,7 @@ src/main.cpp           Command handling and board output (WASM entry point, plus
 web/index.html         Page
 web/style.css          Styles
 web/app.js             Drawing, input, timer and saved stats
-web/engine.js/.wasm    Built from src/main.cpp (not in the repo; see Build and run)
+web/engine.js/.wasm     Built from src/main.cpp (included so the site can be hosted as-is)
 tests/test_engine.cpp  C++ tests
 tests/test_protocol.py Plays full games through the same commands the page sends
 ```
