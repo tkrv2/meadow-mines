@@ -18,10 +18,6 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000. The page must be served over HTTP; opening `web/index.html` directly won't load the WASM file. Any plain file server works (Python is only used here as one).
 
-## Put it online
-
-Upload the `web/` folder, including `engine.js` and `engine.wasm`, to any static host (Netlify, GitHub Pages, Cloudflare Pages). No server code is needed, and everything runs in the player's browser.
-
 ## How to play
 
 - Click a square to reveal it. Your first reveal and the squares around it are always safe.
