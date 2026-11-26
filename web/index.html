@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meadow Mines</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='8'%20fill='%23d8f28d'/%3E%3Cg%20transform='translate(2%202)%20scale(.875)'%20fill='%23173b2b'%20stroke='%23173b2b'%3E%3Ccircle%20cx='14'%20cy='20'%20r='9.5'%20stroke='none'/%3E%3Crect%20x='17.7'%20y='8.6'%20width='7'%20height='4.6'%20rx='1.3'%20transform='rotate(45%2021.2%2010.9)'%20stroke='none'/%3E%3Cpath%20d='M24.6%208.4Q27.8%206.8%2027.4%204'%20fill='none'%20stroke-width='2'%20stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+<section class="intro"><div class="intro-text"><a class="brand" href="/" aria-label="Meadow Mines home"><span class="mark">m<span>·</span></span>meadow<span class="brand-light">mines</span></a><h1>Minesweeper</h1></div><div class="intro-art" aria-hidden="true"><div class="art-grid"><span></span><span>1</span><span></span><span>1</span><span class="art-bomb"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="20" r="9.5" fill="currentColor"/><rect x="17.7" y="8.6" width="7" height="4.6" rx="1.3" transform="rotate(45 21.2 10.9)" fill="currentColor"/><path d="M24.6 8.4Q27.8 6.8 27.4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M28.6 1.2v2M31 4.6h-2M30.2 2.2l-1.4 1.4M26 2.2l1.4 1.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M8.6 18.2a6 6 0 0 1 4-4" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.8" stroke-linecap="round"/></svg></span><span>2</span><span></span><span>1</span><span></span></div></div></section>
+<main class="workspace">
+<aside class="settings panel">
+<h2>Settings</h2>
+<form id="settings">
+<span class="field-label">Difficulty</span>
+<input type="hidden" id="difficulty" value="easy">
+<div class="tool-segment seg-grid" id="difficulty-buttons" role="group" aria-label="Difficulty">
+<button type="button" data-value="easy" class="selected">Easy<small>9×9 · 10</small></button>
+<button type="button" data-value="medium">Medium<small>16×16 · 40</small></button>
+<button type="button" data-value="hard">Hard<small>16×30 · 99</small></button>
+<button type="button" data-value="custom">Custom<small>your size</small></button>
+</div>
+<div id="custom-fields" class="custom-fields" hidden>
+<label class="slider"><span>Rows <output id="rows-val">12</output></span><input id="rows" type="range" min="5" max="24" value="12"></label>
+<label class="slider"><span>Columns <output id="cols-val">12</output></span><input id="cols" type="range" min="5" max="30" value="12"></label>
+<label class="slider"><span>Mines <output id="mines-val">24</output></span><input id="mines" type="range" min="1" max="28" value="24"></label>
+<small id="mine-limit"></small>
+</div>
+<div class="mode-option"><label class="toggle-label" for="no-guess"><span><strong>Logic-only boards</strong><small>No forced guesses.</small></span><input type="checkbox" id="no-guess" checked><span class="switch" aria-hidden="true"></span></label></div>
+<button id="new-game" class="primary" type="submit">New game</button>
+</form>
+<div class="stats" id="stats"></div>
+</aside>
+<section class="game panel" aria-labelledby="board-title">
+<div class="game-top"><h2 id="board-title">Board</h2><span id="mode-badge" class="badge">Logic-only</span></div>
+<div class="scorebar"><div class="score"><span class="score-label">MINES LEFT</span><strong id="mine-counter">010</strong></div><div class="score progress-score"><span class="score-label">PROGRESS</span><strong id="progress">0<span>%</span></strong></div><div class="score"><span class="score-label">TIME</span><strong id="timer">00:00</strong></div></div>
+<div class="board-wrap"><div class="board-shell" id="board-shell"><div id="board" role="grid" aria-label="Minesweeper board" aria-busy="true"></div><div class="loading" id="loading" hidden><span class="spinner"></span><strong>Generating board…</strong></div></div><div class="result" id="result" hidden><div><strong id="result-title"></strong><span id="result-detail"></span></div><button type="button" id="result-again">Play again</button></div></div>
+<div class="board-tools"><div class="tool-segment" role="group" aria-label="Click action"><button id="reveal-mode" class="selected" aria-pressed="true" type="button">Reveal</button><button id="flag-mode" aria-pressed="false" type="button">Flag</button></div><button class="hint-button" id="hint" type="button">Hint</button></div>
+<div class="message" id="message" role="status" aria-live="polite"><span class="status-dot"></span><p id="message-text">Loading…</p></div>
+<div class="progress-track" aria-hidden="true"><span id="progress-fill"></span></div>
+</section>
+</main>
+<footer><span>Meadow Mines</span><span>GitHub: tkrv2</span></footer>
+</div>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body></html>
