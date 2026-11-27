@@ -783,3 +783,20 @@ footer, footer>span:first-child { font-size:12px; letter-spacing:0; }
     box-shadow: inset 0 1px #ffffff45, 0 1px 0 #94b180;
   }
 }
+
+/* Larger settings panel */
+.settings h2 { font-size: 26px; }
+.settings .field-label,
+.settings .toggle-label strong,
+.settings .custom-fields .slider { font-size: 15px; }
+.settings .toggle-label small { font-size: 13px; }
+.settings .seg-grid { gap: 8px; }
+.settings .seg-grid button { font-size: 16px; padding: 14px 14px; }
+.settings .seg-grid small { font-size: 13px; }
+.settings #new-game { font-size: 17px; padding: 15px; }
+@media (min-width: 851px) {
+  .workspace { grid-template-columns: 350px minmax(0, 1fr); }
+}
+@media (min-width: 1200px) {
+  .workspace { grid-template-columns: 380px minmax(0, 1fr); }
+}
