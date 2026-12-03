@@ -2,6 +2,10 @@
 #include <iostream>
 #include <sstream>
 
+// Command handling (NEW / REVEAL / FLAG / HINT) and JSON output.
+// The #ifdef __EMSCRIPTEN__ block is the WebAssembly entry point; it was written with help
+// from Claude (Anthropic). Without Emscripten the file builds as a normal command-line program.
+
 std::string quoted(const std::string& text) {
     std::string result = "\"";
     for (char ch : text) {

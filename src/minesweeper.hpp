@@ -6,6 +6,10 @@
 #include <string>
 #include <vector>
 
+// Meadow Mines engine: board, rules, recursive reveal, mine placement, logic solver and hints.
+// AI assistance: parts of the solver (deduce/canSolve) and the board-generation retry loop
+// were written with help from Claude (Anthropic).
+
 struct Cell {
     bool isMine = false;
     bool isRevealed = false;

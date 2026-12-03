@@ -1,3 +1,6 @@
+// Page logic: drawing the board, input, timer and saved stats.
+// The WebAssembly loading and calls (createEngine, run) were written with help from Claude (Anthropic).
+
 'use strict';
 const $ = id => document.getElementById(id);
 const BOMB = '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="20" r="9.5" fill="currentColor"/><rect x="17.7" y="8.6" width="7" height="4.6" rx="1.3" transform="rotate(45 21.2 10.9)" fill="currentColor"/><path d="M24.6 8.4Q27.8 6.8 27.4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M28.6 1.2v2M31 4.6h-2M30.2 2.2l-1.4 1.4M26 2.2l1.4 1.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M8.6 18.2a6 6 0 0 1 4-4" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.8" stroke-linecap="round"/></svg>';
